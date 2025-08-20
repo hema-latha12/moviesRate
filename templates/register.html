@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h2 class="mb-4">Register</h2>
+    <form method="post">
+      <div class="mb-3">
+        <label for="email" class="form-label">Email address</label>
+        <input type="email" class="form-control" id="email" name="email" required value="{{ email or '' }}">
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" name="password" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Register</button>
+      <div class="mt-3 text-center">
+        <a href="/login">Already have an account? Login</a>
+      </div>
+    </form>
+    {% if token and email %}
+    <div class="alert alert-info mt-4">
+      <strong>Account created!</strong><br>
+      Please verify your email using this token:<br>
+      <code>{{ token }}</code><br>
+      <a href="/verify" class="btn btn-warning btn-sm mt-2">Go to Verify Page</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

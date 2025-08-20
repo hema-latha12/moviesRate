@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card mb-4">
+      {% if movie['image_url'] %}
+      <img src="{{ movie['image_url'] }}" class="card-img-top" alt="{{ movie['title'] }}" style="max-height:350px;object-fit:cover;">
+      {% endif %}
+      <div class="card-body">
+        <h3 class="card-title">{{ movie['title'] }}</h3>
+        <p class="card-text">{{ movie['description'] }}</p>
+      </div>
+    </div>
+    <div class="mb-4">
+      <h5>Vote for Dubbing Language</h5>
+      <form method="post" class="d-flex gap-2 align-items-center">
+        <select name="language" class="form-select w-auto" required>
+          <option value="">Select Language</option>
+          <option value="Telugu" {% if 'Telugu' in user_voted_langs %}disabled{% endif %}>Telugu</option>
+          <option value="Hindi" {% if 'Hindi' in user_voted_langs %}disabled{% endif %}>Hindi</option>
+          <option value="Tamil" {% if 'Tamil' in user_voted_langs %}disabled{% endif %}>Tamil</option>
+          <option value="Kannada" {% if 'Kannada' in user_voted_langs %}disabled{% endif %}>Kannada</option>
+          <option value="Malayalam" {% if 'Malayalam' in user_voted_langs %}disabled{% endif %}>Malayalam</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Vote</button>
+      </form>
+    </div>
+    <div>
+      <h5>Current Votes</h5>
+      <ul class="list-group">
+        {% for v in vote_counts %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          {{ v['language'] }}
+          <span class="badge bg-primary rounded-pill">{{ v['count'] }}</span>
+        </li>
+        {% else %}
+        <li class="list-group-item">No votes yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="mt-4">
+      <a href="/" class="btn btn-secondary">Back to Movies</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

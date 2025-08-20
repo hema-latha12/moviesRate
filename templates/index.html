@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9 col-12">
+                <div class="text-center mb-4">
+                        <h1 class="fw-bold" style="letter-spacing:1px;">Top 5 Most Wanted Dubs</h1>
+                        <p class="lead">See which movies and languages are most requested for dubbing by fans!</p>
+                </div>
+                <div class="card shadow-sm mb-4">
+                        <div class="card-header bg-primary text-white fw-bold">Leaderboard</div>
+                        <div class="card-body p-0">
+                                <table class="table mb-0 align-middle text-center">
+                                                <thead>
+                                                                <tr>
+                                                                                <th>Rank</th>
+                                                                                <th>Movie</th>
+                                                                                <th>Language</th>
+                                                                                <th>Votes</th>
+                                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                {% for row in leaderboard %}
+                                                                <tr>
+                                                                                <td><span class="badge bg-primary">{{ loop.index }}</span></td>
+                                                                                <td>{{ row['title'] }}</td>
+                                                                                <td>{{ row['language'] }}</td>
+                                                                                <td><span class="badge bg-primary">{{ row['votes'] }}</span></td>
+                                                                </tr>
+                                                {% else %}
+                                                                <tr><td colspan="4">No votes yet. Be the first to vote!</td></tr>
+                                                {% endfor %}
+                                                </tbody>
+                                </table>
+                        </div>
+                </div>
+                <div class="card bg-light border-0 shadow-sm mt-4">
+                        <div class="card-body text-center">
+                                <h5 class="fw-bold">About This Website</h5>
+                                <p class="mb-0">Movies Rate lets you search for movies and vote for the language you want them dubbed into. Your votes help content creators and streaming platforms know what fans want next!<br>Sign up, search, and make your voice heard.</p>
+                        </div>
+                </div>
+        </div>
+</div>
+{% endblock %}
